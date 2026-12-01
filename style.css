@@ -1,134 +1,58 @@
-/* ==========================================================================
-   ARQUIVO: style.css
-   Descrição: Estilização acessível com foco em leitura clara para idosos
-   ========================================================================== */
-
 :root {
-    --bg-color: #f4f7f6;
-    --text-color: #222222;
-    --card-bg: #ffffff;
-    --primary: #0056b3;
-    --primary-hover: #003d80;
-    --warning-bg: #fff3cd;
-    --warning-border: #d9534f;
-    --warning-text: #333333;
-    --base-font-size: 20px;
+  --tamanho-fonte: 16px;
+}
+
+html {
+  font-size: var(--tamanho-fonte);
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: var(--base-font-size);
-    line-height: 1.6;
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    margin: 0;
-    padding: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  color: #111;
+  background-color: #f9f9f9;
 }
 
-/* Barra de Acessibilidade no Topo */
-.accessibility-bar {
-    background-color: #333333;
-    color: #ffffff;
-    padding: 10px 20px;
-    text-align: right;
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
 }
 
-.accessibility-bar button {
-    background-color: #555555;
-    color: #ffffff;
-    border: none;
-    padding: 8px 16px;
-    margin-left: 8px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 4px;
+button {
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  border: 2px solid #005fcc;
+  border-radius: 6px;
+  background: #fff;
+  color: #005fcc;
+  font-weight: bold;
 }
 
-.accessibility-bar button:hover {
-    background-color: #777777;
+button:hover {
+  background: #005fcc;
+  color: #fff;
 }
 
-/* Cabeçalho */
-header {
-    background-color: var(--primary);
-    color: #ffffff;
-    padding: 30px 20px;
-    text-align: center;
+/* Destaque claro para navegação via teclado */
+button:focus-visible {
+  outline: 3px solid #ff9900;
+  outline-offset: 2px;
 }
 
-header h1 {
-    margin: 0 0 10px 0;
-    font-size: 36px;
+dialog {
+  border: none;
+  border-radius: 8px;
+  padding: 1.5rem;
+  max-width: 450px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
 }
 
-header p {
-    margin: 0;
-    font-size: 22px;
-}
-
-/* Estrutura Principal */
-.container {
-    max-width: 900px;
-    margin: 20px auto;
-    padding: 0 20px;
-}
-
-/* Cartões Informativos */
-.card {
-    background-color: var(--card-bg);
-    padding: 25px;
-    margin-bottom: 25px;
-    border-radius: 8px;
-    border-left: 8px solid var(--primary);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-}
-
-.card h2 {
-    margin-top: 0;
-    color: var(--primary);
-    font-size: 28px;
-}
-
-.card h3 {
-    font-size: 22px;
-    margin-top: 20px;
-}
-
-.card ul, .card ol {
-    padding-left: 25px;
-}
-
-.card li {
-    margin-bottom: 12px;
-}
-
-/* Destaque: Regra de Ouro */
-.gold-rule {
-    background-color: #e8f4f8;
-    border: 2px dashed var(--primary);
-    padding: 15px;
-    border-radius: 6px;
-    font-weight: bold;
-    margin: 20px 0;
-}
-
-/* Cartão de Alerta de Emergência */
-.alert-card {
-    background-color: var(--warning-bg);
-    border-left-color: var(--warning-border);
-    color: var(--warning-text);
-}
-
-.alert-card h2 {
-    color: var(--warning-border);
-}
-
-/* Rodapé */
-footer {
-    background-color: #333333;
-    color: #ffffff;
-    text-align: center;
-    padding: 20px;
-    margin-top: 40px;
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
 }
